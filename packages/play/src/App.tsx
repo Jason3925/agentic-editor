@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import type {
   Page,
   PageElement,
@@ -241,11 +248,12 @@ export function App() {
           />
         )}
 
-        {actionNote ? <p className="info">{actionNote}</p> : null}
-        {error ? <p className="error">{error}</p> : null}
-
-        {!isDm && !isStage ? (
-          <p className="error">未知页面类型</p>
+        {actionNote || error || (!isDm && !isStage) ? (
+          <div className="shell-alerts">
+            {actionNote ? <p className="info">{actionNote}</p> : null}
+            {error ? <p className="error">{error}</p> : null}
+            {!isDm && !isStage ? <p className="error">未知页面类型</p> : null}
+          </div>
         ) : null}
       </main>
 
@@ -282,9 +290,33 @@ function DmView({
       (el): el is Extract<PageElement, { type: "entrance" }> => el.type === "entrance",
     ) ?? [];
 
+  const chatRef = useRef<HTMLElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // 新消息 / 等待回复：始终滚到最新（正式聊天窗行为）
+  useLayoutEffect(() => {
+    const el = chatRef.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+  }, [messages, busy]);
+
+  // 发送后 / 回复完成后把焦点留在输入框，方便连续聊天
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, [busy, messages.length]);
+
+  function handleSend(event: FormEvent) {
+    onSend(event);
+    // 提交按钮点击也会失焦；下一帧拉回
+    requestAnimationFrame(() => inputRef.current?.focus());
+  }
+
   return (
-    <>
-      <section className="chat" aria-live="polite">
+    <div className="dm-panel">
+      <section ref={chatRef} className="chat" aria-live="polite">
+        {messages.length === 0 ? (
+          <p className="chat-empty muted">还没有消息。开场白会出现在这里。</p>
+        ) : null}
         {messages.map((msg) => (
           <div
             key={msg.id}
@@ -294,37 +326,46 @@ function DmView({
             <p>{msg.content}</p>
           </div>
         ))}
+        {busy ? (
+          <div className="bubble them typing" aria-hidden="true">
+            <span className="who">{characterName}</span>
+            <p>正在输入…</p>
+          </div>
+        ) : null}
+        <div className="chat-end" aria-hidden="true" />
       </section>
 
-      {entrances.length > 0 ? (
-        <div className="page-actions">
-          {entrances.map((el) => (
-            <button
-              key={el.id}
-              type="button"
-              className="btn ghost wide"
-              disabled={busy}
-              onClick={() => onEntrance(el)}
-            >
-              {el.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      <div className="dm-footer">
+        {entrances.length > 0 ? (
+          <div className="page-actions">
+            {entrances.map((el) => (
+              <button
+                key={el.id}
+                type="button"
+                className="btn ghost wide"
+                disabled={busy}
+                onClick={() => onEntrance(el)}
+              >
+                {el.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
 
-      <form className="composer" onSubmit={onSend}>
-        <input
-          value={input}
-          onChange={(e) => onInput(e.target.value)}
-          placeholder="说点什么…"
-          disabled={busy}
-          autoComplete="off"
-        />
-        <button type="submit" className="btn" disabled={busy || !input.trim()}>
-          {busy ? "…" : "发送"}
-        </button>
-      </form>
-    </>
+        <form className="composer" onSubmit={handleSend}>
+          <input
+            ref={inputRef}
+            value={input}
+            onChange={(e) => onInput(e.target.value)}
+            placeholder="说点什么…"
+            autoComplete="off"
+          />
+          <button type="submit" className="btn" disabled={busy || !input.trim()}>
+            {busy ? "…" : "发送"}
+          </button>
+        </form>
+      </div>
+    </div>
   );
 }
 
