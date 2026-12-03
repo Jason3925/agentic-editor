@@ -1,0 +1,55 @@
+{
+  "oldVersionId": "ad349403-09b4-4204-842a-f7775594ebf8",
+  "newVersionId": "b21d9745-5594-4b8f-b098-831ec5da4e19",
+  "oldRoomElements": [
+    {
+      "id": "996c817c-1796-41fc-9f57-7ccabebf9334",
+      "type": "button",
+      "label": "放下夜宵",
+      "actionId": "350a7949-b0cc-4e83-bcf0-4e1b0f25d5ac"
+    }
+  ],
+  "newRoomElements": [
+    {
+      "id": "996c817c-1796-41fc-9f57-7ccabebf9334",
+      "type": "hotspot",
+      "label": "放下夜宵",
+      "area": {
+        "x": 0.12,
+        "y": 0.28,
+        "w": 0.76,
+        "h": 0.48
+      },
+      "actionId": "350a7949-b0cc-4e83-bcf0-4e1b0f25d5ac"
+    }
+  ],
+  "oldActions": [
+    {
+      "id": "350a7949-b0cc-4e83-bcf0-4e1b0f25d5ac",
+      "name": "放下夜宵",
+      "effects": [
+        {
+          "type": "setFlag",
+          "key": "snackPlaced",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "newActions": [
+    {
+      "id": "350a7949-b0cc-4e83-bcf0-4e1b0f25d5ac",
+      "name": "放下夜宵",
+      "effects": [
+        {
+          "type": "setFlag",
+          "key": "snackPlaced",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "sameActionId": true,
+  "initialHasRoom": false,
+  "initialPlayableElements": []
+}

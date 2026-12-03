@@ -1,0 +1,19 @@
+{
+  "name": "agentic-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --parallel --filter editor --filter play --filter server dev",
+    "build": "pnpm -r --if-present run build",
+    "lint": "pnpm -r --if-present run lint"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

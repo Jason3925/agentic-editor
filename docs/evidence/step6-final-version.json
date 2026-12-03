@@ -1,0 +1,63 @@
+{
+  "finalVersionId": "0bf9753d-0536-4aed-b028-a60daebb8cf0",
+  "label": "最终版",
+  "parentVersionId": "b21d9745-5594-4b8f-b098-831ec5da4e19",
+  "worldBook": [
+    {
+      "id": "17083594-c77f-421e-b68e-661524f51b3f",
+      "title": "阿柚的夜宵习惯",
+      "content": "阿柚下播后特别馋夜宵，尤其喜欢冰箱里的麻辣小食。如果玩家提到冰箱或夜宵，她会很兴奋地接话，还可能让玩家帮忙拿。",
+      "condition": {
+        "allOf": [
+          {
+            "kind": "keyword",
+            "value": "冰箱"
+          }
+        ],
+        "description": "玩家本轮输入包含「冰箱」时命中"
+      }
+    }
+  ],
+  "roomElements": [
+    {
+      "id": "996c817c-1796-41fc-9f57-7ccabebf9334",
+      "type": "hotspot",
+      "label": "放下夜宵",
+      "area": {
+        "x": 0.12,
+        "y": 0.28,
+        "w": 0.76,
+        "h": 0.48
+      },
+      "actionId": "350a7949-b0cc-4e83-bcf0-4e1b0f25d5ac"
+    }
+  ],
+  "dmElements": [
+    {
+      "id": "d5e7491f-6532-49fc-a49b-85fae0d62e45",
+      "type": "entrance",
+      "label": "去客厅",
+      "targetPageId": "1824eec3-63b4-467d-808b-612116e3387e"
+    }
+  ],
+  "actions": [
+    {
+      "id": "350a7949-b0cc-4e83-bcf0-4e1b0f25d5ac",
+      "name": "放下夜宵",
+      "effects": [
+        {
+          "type": "setFlag",
+          "key": "snackPlaced",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "playableVersionIds": [
+    "4823ccda-6fa3-44c6-ae75-8160bc3ffd9b",
+    "ad349403-09b4-4204-842a-f7775594ebf8",
+    "faffa48a-4609-42f9-91eb-77ad98d1f55c",
+    "b21d9745-5594-4b8f-b098-831ec5da4e19",
+    "0bf9753d-0536-4aed-b028-a60daebb8cf0"
+  ]
+}

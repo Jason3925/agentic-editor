@@ -1,0 +1,10 @@
+{
+  "sessionId": "7f8256fa-7d16-4e0b-a0d5-5cddb0cdb93c",
+  "userInput": "今天天气真好，你吃饭了吗？",
+  "worldBook": {
+    "status": "本轮未命中",
+    "matched": [],
+    "totalEntries": 1
+  },
+  "reply": "还没吃呢，刚下播就瘫着了。外面真的很好吗？我一天没出门了😩"
+}

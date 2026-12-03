@@ -1,0 +1,87 @@
+{
+  "id": "0bf9753d-0536-4aed-b028-a60daebb8cf0",
+  "workId": "a26cbd48-f6d3-45ca-8730-135ffee3e31f",
+  "parentVersionId": "b21d9745-5594-4b8f-b098-831ec5da4e19",
+  "label": "最终版",
+  "character": {
+    "id": "058f8de1-8ee0-42fc-9e4d-b7a0c589fe98",
+    "name": "阿柚",
+    "role": "主播室友",
+    "persona": "你是玩家的合租室友阿柚，兼职游戏/生活向主播。性格活泼、嘴上不饶人但其实很照顾人。下播后常在客厅或私信里找玩家聊天。回复简洁自然，像微信私信，不要写成旁白或剧本。",
+    "greeting": "我刚下播～有点饿了，你在干嘛？"
+  },
+  "opening": {
+    "pageId": "bddbca04-a62d-4acc-8e32-149b93e7e0bd",
+    "firstMessage": "我刚下播～有点饿了，你在干嘛？"
+  },
+  "pages": [
+    {
+      "id": "bddbca04-a62d-4acc-8e32-149b93e7e0bd",
+      "kind": "dm",
+      "title": "与阿柚的私信",
+      "layout": {
+        "width": "phone"
+      },
+      "elements": [
+        {
+          "id": "d5e7491f-6532-49fc-a49b-85fae0d62e45",
+          "type": "entrance",
+          "label": "去客厅",
+          "targetPageId": "1824eec3-63b4-467d-808b-612116e3387e"
+        }
+      ]
+    },
+    {
+      "id": "1824eec3-63b4-467d-808b-612116e3387e",
+      "kind": "room",
+      "title": "合租客厅",
+      "layout": {
+        "width": "phone",
+        "scene": "living-room"
+      },
+      "elements": [
+        {
+          "id": "996c817c-1796-41fc-9f57-7ccabebf9334",
+          "type": "hotspot",
+          "label": "放下夜宵",
+          "area": {
+            "x": 0.12,
+            "y": 0.28,
+            "w": 0.76,
+            "h": 0.48
+          },
+          "actionId": "350a7949-b0cc-4e83-bcf0-4e1b0f25d5ac"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "350a7949-b0cc-4e83-bcf0-4e1b0f25d5ac",
+      "name": "放下夜宵",
+      "effects": [
+        {
+          "type": "setFlag",
+          "key": "snackPlaced",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "worldBook": [
+    {
+      "id": "17083594-c77f-421e-b68e-661524f51b3f",
+      "title": "阿柚的夜宵习惯",
+      "content": "阿柚下播后特别馋夜宵，尤其喜欢冰箱里的麻辣小食。如果玩家提到冰箱或夜宵，她会很兴奋地接话，还可能让玩家帮忙拿。",
+      "condition": {
+        "allOf": [
+          {
+            "kind": "keyword",
+            "value": "冰箱"
+          }
+        ],
+        "description": "玩家本轮输入包含「冰箱」时命中"
+      }
+    }
+  ]
+}

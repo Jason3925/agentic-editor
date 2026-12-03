@@ -1,0 +1,24 @@
+{
+  "deploy": "./deploy.sh",
+  "ports": {
+    "editor": "http://localhost:8081",
+    "play": "http://localhost:8082",
+    "serverPublished": false
+  },
+  "versionId": "0bf9753d-0536-4aed-b028-a60daebb8cf0",
+  "sessionId": "2aa22cca-3ee2-4a5d-9db8-5ac332b37ab7",
+  "flow": [
+    "POST /api/sessions (via play:8082 nginx)",
+    "POST /api/sessions/:id/navigate entrance 去客厅",
+    "POST /api/sessions/:id/actions hotspot 放下夜宵 → snackPlaced=true",
+    "POST /api/sessions/:id/navigate back to dm",
+    "POST /api/sessions/:id/messages 夜宵我放客厅桌上了，你看到了吗？"
+  ],
+  "assistantReply": "看到啦看到啦！我正往客厅走呢，谢谢你！今天播到嗓子都干了，就等这一口。",
+  "turnContext": {
+    "model": "deepseek-chat",
+    "flags": { "snackPlaced": true },
+    "worldBook": { "status": "本轮未命中", "matched": [], "totalEntries": 1 }
+  },
+  "fullTurnFile": "docs/evidence/step8-docker-turn.json"
+}

@@ -1,0 +1,17 @@
+node_modules
+dist
+.DS_Store
+.env
+.env.*
+!.env.example
+*.local
+.vite
+.turbo
+*.log
+.pnpm-store
+packages/server/data
+/data
+.idea
+.vscode/*
+!.vscode/extensions.json
+docs_local
