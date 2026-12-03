@@ -7,7 +7,7 @@ import type {
   Work,
   WorkVersion,
 } from "@agentic-editor/shared";
-import { THEME } from "@agentic-editor/shared";
+import { DEMO_FINAL_VERSION_ID, THEME } from "@agentic-editor/shared";
 import {
   getSession,
   navigateSession,
@@ -17,13 +17,12 @@ import {
 } from "./api";
 import { ContextPanel } from "./ContextPanel";
 
-const UI_VERSION_ID = "ad349403-09b4-4204-842a-f7775594ebf8";
-
 export function App() {
   const { versionId, sessionIdFromQuery } = useMemo(() => {
     const q = new URLSearchParams(window.location.search);
     return {
-      versionId: q.get("versionId")?.trim() || UI_VERSION_ID,
+      // 无 versionId 时默认最终版（热区 + 世界书），避免落到仅按钮的界面修改版
+      versionId: q.get("versionId")?.trim() || DEMO_FINAL_VERSION_ID,
       sessionIdFromQuery: q.get("sessionId")?.trim() || "",
     };
   }, []);

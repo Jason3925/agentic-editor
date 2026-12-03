@@ -1,23 +1,27 @@
 import { useCallback, useEffect, useState } from "react";
 import type {
   PatchPreview,
+  VersionSummary,
   Work,
   WorkPatch,
   WorkVersion,
   WorkSummary,
 } from "@agentic-editor/shared";
-import { THEME } from "@agentic-editor/shared";
+import {
+  DEMO_FINAL_VERSION_ID,
+  DEMO_WORK_ID,
+  THEME,
+  demoVersionLabel,
+} from "@agentic-editor/shared";
 import {
   applyPatch,
   createInitialWork,
   deleteWork,
   getWorkVersion,
+  listVersions,
   listWorks,
   proposePatch,
 } from "./api";
-
-const TARGET_WORK_ID = "a26cbd48-f6d3-45ca-8730-135ffee3e31f";
-const INITIAL_VERSION_ID = "4823ccda-6fa3-44c6-ae75-8160bc3ffd9b";
 
 const SUCCESS_INSTRUCTION =
   "增加可交互客厅，以及从私信进入客厅的入口；客厅里用按钮执行「放下夜宵」。";
@@ -127,6 +131,10 @@ export function App() {
   }
 
   async function onDeleteWork(work: WorkSummary) {
+    if (work.id === DEMO_WORK_ID) {
+      setError("演示作品不可删除，以免丢失作业基础数据。");
+      return;
+    }
     const ok = window.confirm(
       `确定删除作品「${work.title}」？\n\nid: ${work.id}\n将同时删除其全部版本与相关试玩会话，且不可恢复。`,
     );
@@ -177,10 +185,12 @@ export function App() {
           ) : (
             <ul className="work-list">
               {works.map((work) => {
-                const openId =
-                  work.playableVersionIds.find((id) => id === INITIAL_VERSION_ID) ??
-                  work.draftVersionId ??
-                  work.playableVersionIds[0];
+                const isDemo = work.id === DEMO_WORK_ID;
+                const openId = isDemo
+                  ? work.playableVersionIds.find((id) => id === DEMO_FINAL_VERSION_ID) ??
+                    work.draftVersionId ??
+                    work.playableVersionIds[0]
+                  : work.draftVersionId ?? work.playableVersionIds[0];
                 return (
                   <li key={work.id} className="work-row">
                     <button
@@ -201,21 +211,23 @@ export function App() {
                       <span className="muted">
                         可玩版本：{work.playableVersionIds.join(", ") || "（无）"}
                       </span>
-                      {work.id === TARGET_WORK_ID ? (
-                        <span className="muted">步骤演示目标作品</span>
+                      {isDemo ? (
+                        <span className="muted">演示作品（不可删除）</span>
                       ) : null}
                     </button>
-                    <button
-                      type="button"
-                      className="btn danger ghost"
-                      disabled={busy}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        void onDeleteWork(work);
-                      }}
-                    >
-                      删除
-                    </button>
+                    {isDemo ? null : (
+                      <button
+                        type="button"
+                        className="btn danger ghost"
+                        disabled={busy}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          void onDeleteWork(work);
+                        }}
+                      >
+                        删除
+                      </button>
+                    )}
                   </li>
                 );
               })}
@@ -275,6 +287,26 @@ function WorkDetail({
   const [assistError, setAssistError] = useState<string | null>(null);
   const [assistInfo, setAssistInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [versionSummaries, setVersionSummaries] = useState<VersionSummary[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void listVersions(work.id)
+      .then((data) => {
+        if (!cancelled) setVersionSummaries(data.versions);
+      })
+      .catch(() => {
+        if (!cancelled) setVersionSummaries([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [work.id, work.playableVersionIds.join(",")]);
+
+  function chipLabel(versionId: string): string {
+    const fromApi = versionSummaries.find((v) => v.id === versionId)?.label;
+    return demoVersionLabel(versionId, fromApi || undefined);
+  }
 
   async function onPropose() {
     setBusy(true);
@@ -363,10 +395,10 @@ function WorkDetail({
                 key={id}
                 type="button"
                 className={id === version.id ? "chip active" : "chip"}
+                title={id}
                 onClick={() => onOpenVersion(id)}
               >
-                {id === INITIAL_VERSION_ID ? "初始版 " : ""}
-                <code>{id}</code>
+                {chipLabel(id)}
               </button>
             ))}
           </dd>

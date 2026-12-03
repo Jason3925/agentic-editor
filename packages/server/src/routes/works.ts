@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { createInitialWork } from "@agentic-editor/shared";
+import { DEMO_WORK_ID, createInitialWork } from "@agentic-editor/shared";
 import {
   createWorkWithInitialVersion,
   deleteWork,
@@ -30,6 +30,9 @@ worksRoute.post("/", (c) => {
 
 worksRoute.delete("/:workId", (c) => {
   const workId = c.req.param("workId");
+  if (workId === DEMO_WORK_ID) {
+    return c.json({ error: "演示作品不可删除" }, 403);
+  }
   const result = deleteWork(workId);
   if (!result) return c.json({ error: "作品不存在" }, 404);
   return c.json({

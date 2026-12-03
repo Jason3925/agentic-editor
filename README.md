@@ -136,11 +136,15 @@ cp .env.example .env   # 填好 DEEPSEEK_API_KEY，按需改 EDITOR_PORT / PLAY_
 
 ### 在线地址
 
-暂无公网域名时，评审在本机或服务器上按上一节执行 `./deploy.sh` 即可访问。若已有公网入口，把域名指到 `EDITOR_PORT` / `PLAY_PORT`，证书放在你自己的反代上。编辑器与试玩若共用同一主机名、只是端口不同，试玩链接会自动用当前域名；若拆成两个域名，请在 `.env` 设置 `VITE_PLAY_ORIGIN` 后重新部署。
+公网体验（请按**带 versionId 的链接**进入；直接打开试玩根地址也会默认进最终版，但评审对照三版时请用下列链接）：
 
-- 编辑器：http://localhost:8081 （或你的公网域名 + 编辑器端口）
-- 试玩端：http://localhost:8082 （或你的公网域名 + 试玩端口）
-- 最终版：http://localhost:8082/?versionId=0bf9753d-0536-4aed-b028-a60daebb8cf0
+- 编辑器：https://agentic.editor.lovexy.today/
+- 最终版编辑定位：https://agentic.editor.lovexy.today/?workId=a26cbd48-f6d3-45ca-8730-135ffee3e31f&versionId=0bf9753d-0536-4aed-b028-a60daebb8cf0
+- 初始版试玩：https://agentic.lovexy.today/?versionId=4823ccda-6fa3-44c6-ae75-8160bc3ffd9b
+- 界面修改版试玩：https://agentic.lovexy.today/?versionId=ad349403-09b4-4204-842a-f7775594ebf8
+- 最终版试玩：https://agentic.lovexy.today/?versionId=0bf9753d-0536-4aed-b028-a60daebb8cf0
+
+本机 Docker 默认仍是 `http://localhost:8081` / `8082`。编辑器与试玩若拆成两个域名，请在 `.env` 设置 `VITE_PLAY_ORIGIN=https://agentic.lovexy.today` 后重新 `./deploy.sh`。演示期间请勿随意点「创建初始作品」或删除非演示作品（演示主作品已禁止删除）。
 
 ---
 

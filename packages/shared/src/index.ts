@@ -30,3 +30,12 @@ export {
   buildMissingActionPatch,
 } from "./patch";
 export { createInitialWork } from "./initial";
+export {
+  DEMO_WORK_ID,
+  DEMO_INITIAL_VERSION_ID,
+  DEMO_UI_VERSION_ID,
+  DEMO_HOTSPOT_VERSION_ID,
+  DEMO_FINAL_VERSION_ID,
+  DEMO_VERSION_LABELS,
+  demoVersionLabel,
+} from "./demo";
