@@ -28,6 +28,35 @@ const WORLD_INSTRUCTION =
 const FAIL_INSTRUCTION =
   "失败演示：给私信页加一个按钮，actionId 指向不存在的动作 action_does_not_exist。";
 
+/** 编辑器端口 → 试玩端口（本机 Vite / Docker 默认）。 */
+const EDITOR_TO_PLAY_PORT: Record<string, string> = {
+  "5173": "5174",
+  "8081": "8082",
+};
+
+/**
+ * 试玩端 origin：优先 `VITE_PLAY_ORIGIN`；否则用当前页的协议+主机名，
+ * 并把编辑器端口映射到试玩端口（避免部署后仍指向 localhost）。
+ */
+function getPlayOrigin(): string {
+  const configured = String(import.meta.env.VITE_PLAY_ORIGIN ?? "").trim();
+  if (configured) return configured.replace(/\/$/, "");
+
+  const { protocol, hostname, port } = window.location;
+  const editorPort = port || (protocol === "https:" ? "443" : "80");
+  const envPlayPort = String(import.meta.env.VITE_PLAY_PORT ?? "").trim();
+  const playPort =
+    envPlayPort || EDITOR_TO_PLAY_PORT[editorPort] || "8082";
+
+  if (
+    (protocol === "http:" && playPort === "80") ||
+    (protocol === "https:" && playPort === "443")
+  ) {
+    return `${protocol}//${hostname}`;
+  }
+  return `${protocol}//${hostname}:${playPort}`;
+}
+
 type View =
   | { kind: "list" }
   | { kind: "detail"; workId: string; versionId: string };
@@ -237,7 +266,7 @@ function WorkDetail({
   const roomPages = version.pages.filter(
     (p) => p.kind === "room" || p.kind === "scene",
   );
-  const playUrl = `http://localhost:5174/?versionId=${encodeURIComponent(version.id)}`;
+  const playUrl = `${getPlayOrigin()}/?versionId=${encodeURIComponent(version.id)}`;
 
   const [instruction, setInstruction] = useState(SUCCESS_INSTRUCTION);
   const [patch, setPatch] = useState<WorkPatch | null>(null);

@@ -26,6 +26,13 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
     pnpm install --frozen-lockfile
 
 COPY . .
+
+# 构建期写入试玩端口，供编辑器拼试玩链接（主机名仍在浏览器端动态取）
+ARG VITE_PLAY_PORT=8082
+ENV VITE_PLAY_PORT=$VITE_PLAY_PORT
+ARG VITE_PLAY_ORIGIN=
+ENV VITE_PLAY_ORIGIN=$VITE_PLAY_ORIGIN
+
 RUN pnpm --filter editor build
 
 FROM nginx:1.27-alpine

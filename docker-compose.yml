@@ -29,6 +29,9 @@ services:
     build:
       context: .
       dockerfile: deploy/Dockerfile.editor
+      args:
+        VITE_PLAY_PORT: ${PLAY_PORT:-8082}
+        VITE_PLAY_ORIGIN: ${VITE_PLAY_ORIGIN:-}
     ports:
       - "${EDITOR_PORT:-8081}:80"
     depends_on:

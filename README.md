@@ -51,6 +51,7 @@ cp .env.example .env
 | `PORT` | 本机开发 API 端口，默认 `8787`（Docker 内固定 8787，不对外映射） |
 | `EDITOR_PORT` | Docker 编辑器宿主机端口，默认 `8081` |
 | `PLAY_PORT` | Docker 试玩端宿主机端口，默认 `8082` |
+| `VITE_PLAY_ORIGIN` | 可选。试玩在**另一域名**时填写完整 origin（如 `https://play.example.com`），改完需重新 `./deploy.sh`；同主机仅端口不同时不用配 |
 
 编辑器与试玩端通过 Vite（开发）或 Nginx（Docker）把 `/api` 反代到 API，密钥只留在服务端。
 
@@ -135,7 +136,7 @@ cp .env.example .env   # 填好 DEEPSEEK_API_KEY，按需改 EDITOR_PORT / PLAY_
 
 ### 在线地址
 
-暂无公网域名时，评审在本机或服务器上按上一节执行 `./deploy.sh` 即可访问。若已有公网入口，把域名指到 `EDITOR_PORT` / `PLAY_PORT`，证书放在你自己的反代上。
+暂无公网域名时，评审在本机或服务器上按上一节执行 `./deploy.sh` 即可访问。若已有公网入口，把域名指到 `EDITOR_PORT` / `PLAY_PORT`，证书放在你自己的反代上。编辑器与试玩若共用同一主机名、只是端口不同，试玩链接会自动用当前域名；若拆成两个域名，请在 `.env` 设置 `VITE_PLAY_ORIGIN` 后重新部署。
 
 - 编辑器：http://localhost:8081 （或你的公网域名 + 编辑器端口）
 - 试玩端：http://localhost:8082 （或你的公网域名 + 试玩端口）
